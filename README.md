@@ -34,6 +34,8 @@ The default configuration updates the classifier and the final two RoBERTa encod
 
 For serving only, install `requirements.txt` and run `python -m streamlit run app.py`. The dashboard includes a confusion matrix with counts and row shares, per-class scores, review examples, and dataset splits. Macro F1 gives each class equal weight. Prediction probabilities are based on the model's softmax output.
 
+Open the **⋮** menu and select **Light**, **Dark**, or **System**. The charts, tables, and input controls follow the active theme.
+
 Benchmark selection controls the performance view. Under **Analyze a review**, the inference selector lists the publicly available CardiffNLP model and any local checkpoints. The app can show the published fine-tuned benchmark on Community Cloud while using CardiffNLP for live predictions.
 
 ## Continuous integration and delivery
