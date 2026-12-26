@@ -1,0 +1,109 @@
+.stMainBlockContainer {
+    max-width: 90rem;
+    padding-top: 2.8rem;
+}
+
+.scx-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    min-height: 9rem;
+    padding: 1.5rem clamp(1.1rem, 3vw, 2.4rem);
+    border: 1px solid #453b84;
+    border-radius: 1.05rem;
+    color: #f6f4ff;
+    background:
+        radial-gradient(ellipse at top right, #6953b37a 0%, transparent 63%),
+        linear-gradient(115deg, #1d2845 12%, #292653 57%, #342963 100%);
+    box-shadow: 0 10px 24px #24205515;
+}
+
+.scx-hero h1 {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-size: clamp(1.65rem, 3.65vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+.scx-hero p {
+    margin: 0.55rem 0 0;
+    color: #e2ddf8;
+    font-size: 0.95rem;
+}
+
+.scx-snapshot {
+    display: grid;
+    gap: 0.1rem;
+    flex-shrink: 0;
+    padding: 0.65rem 1rem;
+    border: 1px solid #cfc3ff56;
+    border-radius: 0.75rem;
+    background: #c9bcff18;
+}
+
+.scx-snapshot strong {
+    font-size: 1.7rem;
+    line-height: 1.22;
+    font-variant-numeric: tabular-nums;
+}
+
+.scx-snapshot span {
+    color: #e5dfff;
+    font-size: 0.78rem;
+}
+
+[data-testid="stTabs"] [role="tablist"] {
+    gap: 0.65rem;
+}
+
+[data-testid="stTabs"] [role="tab"] {
+    padding-inline: 0.65rem;
+    font-weight: 600;
+}
+
+[data-testid="stTabs"] [aria-selected="true"] {
+    color: var(--st-primary-color, #6846d7);
+}
+
+[data-testid="stMetric"],
+.st-key-matrix, .st-key-f1, .st-key-comparison,
+.st-key-review-editor, .st-key-review-result, .st-key-data-splits {
+    background-color: var(--st-secondary-background-color, #ffffff);
+    border-radius: 0.65rem;
+}
+
+[data-testid="stMetric"] {
+    line-height: 1.2;
+}
+
+[data-testid="stMetricValue"] {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+}
+
+@media (max-width: 600px) {
+    .stMainBlockContainer {
+        padding-top: 4.5rem;
+    }
+
+    .scx-hero {
+        min-height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .scx-snapshot {
+        grid-auto-flow: column;
+        align-items: baseline;
+        gap: 0.55rem;
+    }
+
+    .scx-snapshot strong {
+        font-size: 1.2rem;
+    }
+}

@@ -18,7 +18,7 @@ On Windows with an NVIDIA driver compatible with CUDA 12.6, install the GPU buil
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu126
 ```
 
-Install the project dependencies with `python -m pip install -r requirements.txt`.
+Install the training dependencies with `python -m pip install -r requirements-training.txt`.
 
 Open [train_roberta.ipynb](train_roberta.ipynb) from the project directory and set `RUN_TRAINING = True` for a new run. The notebook also displays existing metrics and tests a review. You can run the same workflow from a terminal.
 
@@ -30,6 +30,14 @@ python -m streamlit run app.py
 
 The default configuration updates the classifier and the final two RoBERTa encoder layers. Use `--trainable-layers 12` to update the full network, or `--batch-size 4 --eval-batch-size 8 --gradient-accumulation 8` to reduce GPU memory use. `--initial-model artifacts/roberta/model` starts from those exported weights. Each run uses a fresh output directory and writes `metrics.json`. Fine-tuned runs also export a Transformers model and tokenizer under `model/`.
 
-Streamlit shows held-out metrics, a confusion matrix, per-class true positives and negatives, and live review predictions. The majority baseline always predicts the most common class in the training split. Macro F1 gives each class equal weight. Review prediction probabilities are based on the model's softmax output.
+## Streamlit dashboard
 
-The published benchmark reports are available immediately in Streamlit. Select `baseline` to try the publicly available CardiffNLP model. To try the fine-tuned model, run training locally or place the exported checkpoint under `artifacts/roberta/model`.
+For serving only, install `requirements.txt` and run `python -m streamlit run app.py`. The dashboard includes a confusion matrix with counts and row shares, per-class scores, review examples, and dataset splits. Macro F1 gives each class equal weight. Prediction probabilities are based on the model's softmax output.
+
+Benchmark selection controls the performance view. Under **Analyze a review**, the inference selector lists the publicly available CardiffNLP model and any local checkpoints. The app can show the published fine-tuned benchmark on Community Cloud while using CardiffNLP for live predictions.
+
+## Continuous integration and delivery
+
+GitHub Actions installs the serving dependencies on Python 3.12 and tests the dashboard on branch pushes and pull requests. The checks use the committed benchmark reports and exercise the review UI offline. Run the checks locally with `python -m unittest discover -s tests -v`.
+
+In Streamlit Community Cloud, deploy `app.py` from `RohanNK86/SentinelAnalysis` on `main` with Python 3.12. Use a pull request to review changes and wait for **Dashboard CI** to pass before merging. Community Cloud automatically picks up updates to the app's configured branch. This repo uses `main` for production delivery.
