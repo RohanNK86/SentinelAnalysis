@@ -1,18 +1,37 @@
 [theme]
-base = "light"
+baseRadius = "0.65rem"
+showWidgetBorder = true
+
+[theme.light]
 primaryColor = "#6846d7"
 backgroundColor = "#f5f6fb"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#202c46"
 borderColor = "#dce1ee"
-baseRadius = "0.65rem"
-showWidgetBorder = true
+chartCategoricalColors = ["#ad3558", "#9b6715", "#137c6c", "#202c46"]
 
-[theme.sidebar]
+[theme.light.sidebar]
 backgroundColor = "#192541"
 secondaryBackgroundColor = "#263556"
 textColor = "#f1f4ff"
 borderColor = "#405172"
 
+[theme.dark]
+primaryColor = "#8058d0"
+backgroundColor = "#131825"
+secondaryBackgroundColor = "#20283a"
+textColor = "#edf0fa"
+borderColor = "#53617d"
+linkColor = "#c8b4ff"
+dataframeHeaderBackgroundColor = "#263047"
+dataframeHeaderTextColor = "#e2e8fa"
+chartCategoricalColors = ["#ef88a5", "#e8b967", "#64cfb9", "#edf0fa"]
+
+[theme.dark.sidebar]
+backgroundColor = "#101522"
+secondaryBackgroundColor = "#20283a"
+textColor = "#edf0fa"
+borderColor = "#53617d"
+
 [client]
-toolbarMode = "minimal"
+toolbarMode = "viewer"

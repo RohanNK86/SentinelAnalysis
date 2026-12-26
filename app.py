@@ -12,7 +12,9 @@ st.set_page_config(page_title="SentinelCX | Review sentiment", page_icon="◈", 
 st.html(ROOT / ".streamlit" / "dashboard.css")
 
 LOGGER = logging.getLogger(__name__)
-SENTIMENT_COLORS = ["#ad3558", "#9b6715", "#137c6c"]
+# The fourth categorical swatch tracks the text color in each Streamlit theme.
+CHART_COLOR_DOMAIN = [*LABELS, "Annotation"]
+ANNOTATION_COLOR = alt.Color("annotation:N", scale=alt.Scale(domain=CHART_COLOR_DOMAIN), legend=None)
 METRICS = {
     "accuracy": "Accuracy",
     "macro_f1": "Macro F1",
@@ -71,22 +73,23 @@ def show_confusion_matrix(test):
     color_field = "Share" if units == "Row share" else "Reviews"
     maximum = 1 if units == "Row share" else max(int(data[color_field].max()), 1)
     grid = alt.Chart(data).encode(
-        x=alt.X("Predicted:N", sort=list(LABELS), axis=alt.Axis(labelAngle=0, labelPadding=8)),
-        y=alt.Y("Actual:N", sort=list(LABELS), axis=alt.Axis(labelPadding=8)),
+        x=alt.X("Predicted:N", sort=list(LABELS), axis=alt.Axis(labelAngle=0, labelPadding=8),
+                scale=alt.Scale(paddingInner=0.06)),
+        y=alt.Y("Actual:N", sort=list(LABELS), axis=alt.Axis(labelPadding=8),
+                scale=alt.Scale(paddingInner=0.06)),
         tooltip=["Actual:N", "Predicted:N", alt.Tooltip("Reviews:Q", format=","), alt.Tooltip("Share:Q", format=".1%")],
     )
-    rectangles = grid.mark_rect(cornerRadius=5, stroke="#ffffff", strokeWidth=3).encode(
-        color=alt.Color(
+    rectangles = grid.mark_rect(cornerRadius=5, color="#8b72dc").encode(
+        opacity=alt.Opacity(
             f"{color_field}:Q",
-            scale=alt.Scale(domain=[0, maximum], range=["#f1edff", "#5b39ba"]),
+            scale=alt.Scale(domain=[0, maximum], range=[0.10, 0.60]),
             legend=None,
         ),
     )
-    labels = grid.mark_text(fontSize=14, fontWeight=600).encode(
-        text="Cell label:N",
-        color=alt.condition(alt.datum[color_field] > maximum * 0.62, alt.value("white"), alt.value("#24144b")),
+    labels = grid.transform_calculate(annotation="'Annotation'").mark_text(fontSize=14, fontWeight=600).encode(
+        text="Cell label:N", color=ANNOTATION_COLOR,
     )
-    st.altair_chart((rectangles + labels).properties(height=206), width="stretch")
+    st.altair_chart((rectangles + labels).properties(height=206, background="transparent"), width="stretch")
 
 
 def show_per_class(test):
@@ -106,12 +109,14 @@ def show_per_class(test):
         ],
     )
     chart = bars.mark_bar(size=21, cornerRadiusEnd=5).encode(
-        color=alt.Color("Sentiment:N", scale=alt.Scale(domain=list(LABELS), range=SENTIMENT_COLORS), legend=None),
+        color=alt.Color("Sentiment:N", scale=alt.Scale(domain=CHART_COLOR_DOMAIN), legend=None),
     )
-    value_labels = bars.mark_text(align="left", dx=6, fontSize=13, fontWeight=600, color="#263450").encode(
-        text=alt.Text("F1:Q", format=".1%"),
+    value_labels = bars.transform_calculate(annotation="'Annotation'").mark_text(
+        align="left", dx=6, fontSize=13, fontWeight=600,
+    ).encode(
+        text=alt.Text("F1:Q", format=".1%"), color=ANNOTATION_COLOR,
     )
-    st.altair_chart((chart + value_labels).properties(height=211), width="stretch")
+    st.altair_chart((chart + value_labels).properties(height=211, background="transparent"), width="stretch")
     weakest = min(classes, key=lambda label: classes[label]["recall"])
     recall = classes[weakest]["recall"]
     st.caption(f"{weakest} had the lowest recall at {recall:.1%}.")
@@ -237,10 +242,10 @@ def show_dataset():
         chart = alt.Chart(long).mark_bar(cornerRadiusEnd=4, size=22).encode(
             y=alt.Y("Split:N", sort=list(splits.values()), axis=alt.Axis(title=None)),
             x=alt.X("Reviews:Q", axis=alt.Axis(format="~s")),
-            color=alt.Color("Sentiment:N", scale=alt.Scale(domain=list(LABELS), range=SENTIMENT_COLORS),
+            color=alt.Color("Sentiment:N", scale=alt.Scale(domain=list(LABELS)),
                             legend=alt.Legend(orient="top", title=None)),
             tooltip=["Split:N", "Sentiment:N", alt.Tooltip("Reviews:Q", format=",")],
-        ).properties(height=145)
+        ).properties(height=145, background="transparent")
         st.altair_chart(chart, width="stretch")
         st.dataframe(rows, hide_index=True, width="stretch")
     if DATASET.is_file():
@@ -257,6 +262,7 @@ with st.sidebar:
     current = next((report for report in reports if report["run"] == selected), None)
     if current and current["mode"] == "fine-tuned":
         st.caption(f"Fine-tuned on {current['training_rows']:,} Flipkart reviews.")
+    st.caption("Choose Light, Dark, or System from the ⋮ menu.")
 
 snapshot = ""
 if current:

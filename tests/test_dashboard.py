@@ -1,5 +1,6 @@
 import json
 import shutil
+import tomllib
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,6 +9,26 @@ from unittest.mock import Mock, patch
 from streamlit.testing.v1 import AppTest
 
 from sentiment import ARTIFACTS, ROOT, predict_review
+
+
+def luminance(color):
+    channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+    linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in channels]
+    return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+
+class ThemeTests(unittest.TestCase):
+    def test_light_and_dark_text_contrast(self):
+        with (ROOT / ".streamlit" / "config.toml").open("rb") as config:
+            themes = tomllib.load(config)["theme"]
+        for mode in ("light", "dark"):
+            theme = themes[mode]
+            self.assertEqual(theme["chartCategoricalColors"][-1], theme["textColor"])
+            for name, palette in (("dashboard", theme), ("sidebar", theme["sidebar"])):
+                for surface in ("backgroundColor", "secondaryBackgroundColor"):
+                    with self.subTest(mode=mode, area=name, surface=surface):
+                        darker, lighter = sorted(map(luminance, (palette["textColor"], palette[surface])))
+                        self.assertGreaterEqual((lighter + 0.05) / (darker + 0.05), 4.5)
 
 
 class DashboardTests(unittest.TestCase):

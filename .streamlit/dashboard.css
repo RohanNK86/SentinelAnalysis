@@ -1,6 +1,6 @@
 .stMainBlockContainer {
     max-width: 90rem;
-    padding-top: 2.8rem;
+    padding-top: 4.5rem;
 }
 
 .scx-hero {
@@ -64,14 +64,16 @@
     font-weight: 600;
 }
 
-[data-testid="stTabs"] [aria-selected="true"] {
-    color: var(--st-primary-color, #6846d7);
+[data-testid="stTabs"] [aria-selected="true"],
+[data-variant="segmented_control"][aria-checked="true"] {
+    color: inherit;
+    font-weight: 700;
 }
 
 [data-testid="stMetric"],
 .st-key-matrix, .st-key-f1, .st-key-comparison,
 .st-key-review-editor, .st-key-review-result, .st-key-data-splits {
-    background-color: var(--st-secondary-background-color, #ffffff);
+    background-color: var(--st-secondary-background-color, color-mix(in srgb, currentColor 4%, transparent));
     border-radius: 0.65rem;
 }
 
@@ -86,10 +88,6 @@
 }
 
 @media (max-width: 600px) {
-    .stMainBlockContainer {
-        padding-top: 4.5rem;
-    }
-
     .scx-hero {
         min-height: auto;
         flex-direction: column;
