@@ -1,0 +1,51 @@
+{
+  "source": "flipkart_product.csv",
+  "rows": 50000,
+  "seed": 42,
+  "filtering": {
+    "source_rows": 189874,
+    "low_information_rows": 106771,
+    "duplicate_rows": 10485,
+    "invalid_rows": 5,
+    "conflicting_duplicate_keys": 256,
+    "eligible_negative": 14120,
+    "eligible_neutral": 6277,
+    "eligible_positive": 51960
+  },
+  "ratings": {
+    "1": 9237,
+    "2": 2763,
+    "3": 6000,
+    "4": 8652,
+    "5": 23348
+  },
+  "splits": {
+    "train": {
+      "rows": 39915,
+      "products": 641,
+      "labels": {
+        "Negative": 9637,
+        "Neutral": 4767,
+        "Positive": 25511
+      }
+    },
+    "validation": {
+      "rows": 5067,
+      "products": 80,
+      "labels": {
+        "Negative": 1213,
+        "Neutral": 607,
+        "Positive": 3247
+      }
+    },
+    "test": {
+      "rows": 5018,
+      "products": 80,
+      "labels": {
+        "Negative": 1150,
+        "Neutral": 626,
+        "Positive": 3242
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Local Python environment and caches
+/.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local configuration
+.env
+.env.*
+!/.env.example
+/.streamlit/secrets.toml
+
+# Review data
+/flipkart_product.csv
+/flipkart_product_50k.csv
+
+# Model weights and local training runs
+/artifacts/*
+!/artifacts/baseline/
+!/artifacts/roberta/
+/artifacts/baseline/*
+/artifacts/roberta/*
+!/artifacts/baseline/metrics.json
+!/artifacts/roberta/metrics.json

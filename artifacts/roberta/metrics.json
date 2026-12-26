@@ -1,0 +1,145 @@
+{
+  "run": "roberta",
+  "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+  "base_revision": "3216a57",
+  "initial_checkpoint": null,
+  "mode": "fine-tuned",
+  "dataset": "flipkart_product_50k.csv",
+  "dataset_sha256": "6e8068771b67f7e4c04ada819937a7f7e7d4797f390acd714b16f5924e5e4748",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "seed": 42,
+  "max_length": 128,
+  "training_rows": 39915,
+  "epochs": 1,
+  "trainable_encoder_layers": 2,
+  "validation": {
+    "eval_loss": 0.3867470920085907,
+    "eval_accuracy": 0.8571146635089797,
+    "eval_macro_f1": 0.6834113906871514,
+    "eval_weighted_f1": 0.8318915872662728,
+    "eval_runtime": 6.982,
+    "eval_samples_per_second": 725.725,
+    "eval_steps_per_second": 22.773,
+    "epoch": 1.0,
+    "step": 1248
+  },
+  "test": {
+    "accuracy": 0.8624950179354325,
+    "macro_f1": 0.7039163626504111,
+    "weighted_f1": 0.8382483580172059,
+    "balanced_accuracy": 0.6973298248377255,
+    "rows": 5018,
+    "per_class": {
+      "Negative": {
+        "precision": 0.8187549251379038,
+        "recall": 0.9034782608695652,
+        "f1": 0.8590326581231914,
+        "support": 1150,
+        "tp": 1039,
+        "fp": 230,
+        "fn": 111,
+        "tn": 3638,
+        "specificity": 0.9405377456049638
+      },
+      "Neutral": {
+        "precision": 0.6367924528301887,
+        "recall": 0.21565495207667731,
+        "f1": 0.3221957040572792,
+        "support": 626,
+        "tp": 135,
+        "fp": 77,
+        "fn": 491,
+        "tn": 4315,
+        "specificity": 0.9824681238615665
+      },
+      "Positive": {
+        "precision": 0.8917161436245405,
+        "recall": 0.9728562615669339,
+        "f1": 0.9305207257707626,
+        "support": 3242,
+        "tp": 3154,
+        "fp": 383,
+        "fn": 88,
+        "tn": 1393,
+        "specificity": 0.7843468468468469
+      }
+    },
+    "confusion_matrix": [
+      [
+        1039,
+        49,
+        62
+      ],
+      [
+        170,
+        135,
+        321
+      ],
+      [
+        60,
+        28,
+        3154
+      ]
+    ]
+  },
+  "majority_baseline": {
+    "label": "Positive",
+    "accuracy": 0.6460741331207652,
+    "macro_f1": 0.2616626311541566,
+    "weighted_f1": 0.5071603727790608,
+    "balanced_accuracy": 0.3333333333333333,
+    "rows": 5018,
+    "per_class": {
+      "Negative": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1150,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1150,
+        "tn": 3868,
+        "specificity": 1.0
+      },
+      "Neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 626,
+        "tp": 0,
+        "fp": 0,
+        "fn": 626,
+        "tn": 4392,
+        "specificity": 1.0
+      },
+      "Positive": {
+        "precision": 0.6460741331207652,
+        "recall": 1.0,
+        "f1": 0.7849878934624698,
+        "support": 3242,
+        "tp": 3242,
+        "fp": 1776,
+        "fn": 0,
+        "tn": 0,
+        "specificity": 0.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        1150
+      ],
+      [
+        0,
+        0,
+        626
+      ],
+      [
+        0,
+        0,
+        3242
+      ]
+    ]
+  }
+}
